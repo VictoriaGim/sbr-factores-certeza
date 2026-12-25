@@ -1,0 +1,9 @@
+# Archivos generados al compilar
+*.exe
+*.obj
+*.o
+*.pdb
+.vs/
+x64/
+Debug/
+Release/
