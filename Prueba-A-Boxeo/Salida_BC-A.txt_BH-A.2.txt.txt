@@ -1,0 +1,96 @@
+Base de Conocimiento: BC-A.txt
+Base de Hechos: BH-A.2.txt
+Objetivo: debDef
+
+Verificar( debDef, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } )
+CC={ R7,R8,R9 }
+R={ R9 }
+Eliminar R9 -> CC={ R7,R8 }
+NuevasMetas={ buenaDis }
+	Meta=buenaDis
+	NuevasMetas={ }
+	Verificar( buenaDis, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } )
+	CC={ R6 }
+	R={ R6 }
+	Eliminar R6 -> CC={ }
+	NuevasMetas={ buenJab }
+		Meta=buenJab
+		NuevasMetas={ }
+		Verificar( buenJab, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.8
+	R6 (regla activada)
+		Caso 3: buenaDis, FC=0.64
+	BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis }
+R9 (regla activada)
+	Caso 3: debDef, FC=-0.256
+R={ R8 }
+Eliminar R8 -> CC={ R7 }
+NuevasMetas={ pocaMov }
+	Meta=pocaMov
+	NuevasMetas={ }
+	Verificar( pocaMov, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis } )
+	CC={ R4 }
+	R={ R4 }
+	Eliminar R4 -> CC={ }
+	NuevasMetas={ pocoJueg }
+		Meta=pocoJueg
+		NuevasMetas={ }
+		Verificar( pocoJueg, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis } ) -> FC=0.7
+	R4 (regla activada)
+		Caso 3: pocaMov, FC=0.56
+	BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov }
+R8 (regla activada)
+	Caso 3: debDef, FC=0.28
+Caso 2: debDef, FC=0.0322581
+R={ R7 }
+Eliminar R7 -> CC={ }
+NuevasMetas={ malTec }
+	Meta=malTec
+	NuevasMetas={ }
+	Verificar( malTec, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov } )
+	CC={ R3 }
+	R={ R3 }
+	Eliminar R3 -> CC={ }
+	NuevasMetas={ bajaGuar,fatigado }
+		Meta=fatigado
+		NuevasMetas={ bajaGuar }
+		Verificar( fatigado, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov } )
+		CC={ R1,R2 }
+		R={ R2 }
+		Eliminar R2 -> CC={ R1 }
+		NuevasMetas={ malRes,pocoGolp }
+			Meta=pocoGolp
+			NuevasMetas={ malRes }
+			Verificar( pocoGolp, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov } ) -> FC=0.6
+			Meta=malRes
+			NuevasMetas={ }
+			Verificar( malRes, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov } ) -> FC=0.8
+		R2 (regla activada)
+			Caso 1: malRes y pocoGolp, FC=0.6
+			Caso 3: fatigado, FC=0.48
+		R={ R1 }
+		Eliminar R1 -> CC={ }
+		NuevasMetas={ golpeLen,pasoEx }
+			Meta=pasoEx
+			NuevasMetas={ golpeLen }
+			Verificar( pasoEx, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov } ) -> FC=0.5
+			Meta=golpeLen
+			NuevasMetas={ }
+			Verificar( golpeLen, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov } ) -> FC=0.7
+		R1 (regla activada)
+			Caso 1: golpeLen o pasoEx, FC=0.7
+			Caso 3: fatigado, FC=0.49
+		Caso 2: fatigado, FC=0.7348
+		BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov,fatigado }
+		Meta=bajaGuar
+		NuevasMetas={ }
+		Verificar( bajaGuar, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov,fatigado } ) -> FC=0.6
+	R3 (regla activada)
+		Caso 1: bajaGuar y fatigado, FC=0.6
+		Caso 3: malTec, FC=0.54
+	BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov,fatigado,malTec }
+R7 (regla activada)
+	Caso 3: debDef, FC=0.432
+Caso 2: debDef, FC=0.450323
+BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,buenaDis,pocaMov,fatigado,malTec,debDef }
+
+Objetivo debDef, FC=0.450323

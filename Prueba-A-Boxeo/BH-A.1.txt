@@ -1,0 +1,16 @@
+13
+golpeLen, FC=0.7
+pasoEx, FC=0.5
+malRes, FC=0.8
+pocoGolp, FC=0.6
+bajaGuar, FC=0.6
+pocoJueg, FC=0.7
+cierraOj, FC=0.4
+buenJab, FC=0.8
+buenaRecu, FC=0.6
+pocgolpesEfec, FC=0.4
+noAtaque, FC=0.5
+duda, FC=0.5
+noEscucha, FC=0.3
+Objetivo
+debAtaq

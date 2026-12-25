@@ -1,0 +1,86 @@
+Base de Conocimiento: BC-A.txt
+Base de Hechos: BH-A.4.txt
+Objetivo: debMen
+
+Verificar( debMen, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } )
+CC={ R15,R16 }
+R={ R16 }
+Eliminar R16 -> CC={ R15 }
+NuevasMetas={ noEscucha }
+	Meta=noEscucha
+	NuevasMetas={ }
+	Verificar( noEscucha, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.3
+R16 (regla activada)
+	Caso 3: debMen, FC=0.15
+R={ R15 }
+Eliminar R15 -> CC={ }
+NuevasMetas={ faltaConf,duda }
+	Meta=duda
+	NuevasMetas={ faltaConf }
+	Verificar( duda, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.5
+	Meta=faltaConf
+	NuevasMetas={ }
+	Verificar( faltaConf, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } )
+	CC={ R5,R17 }
+	R={ R17 }
+	Eliminar R17 -> CC={ R5 }
+	NuevasMetas={ fatigado,cierraOj }
+		Meta=cierraOj
+		NuevasMetas={ fatigado }
+		Verificar( cierraOj, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.4
+		Meta=fatigado
+		NuevasMetas={ }
+		Verificar( fatigado, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } )
+		CC={ R1,R2 }
+		R={ R2 }
+		Eliminar R2 -> CC={ R1 }
+		NuevasMetas={ malRes,pocoGolp }
+			Meta=pocoGolp
+			NuevasMetas={ malRes }
+			Verificar( pocoGolp, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.6
+			Meta=malRes
+			NuevasMetas={ }
+			Verificar( malRes, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.8
+		R2 (regla activada)
+			Caso 1: malRes y pocoGolp, FC=0.6
+			Caso 3: fatigado, FC=0.48
+		R={ R1 }
+		Eliminar R1 -> CC={ }
+		NuevasMetas={ golpeLen,pasoEx }
+			Meta=pasoEx
+			NuevasMetas={ golpeLen }
+			Verificar( pasoEx, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.5
+			Meta=golpeLen
+			NuevasMetas={ }
+			Verificar( golpeLen, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha } ) -> FC=0.7
+		R1 (regla activada)
+			Caso 1: golpeLen o pasoEx, FC=0.7
+			Caso 3: fatigado, FC=0.49
+		Caso 2: fatigado, FC=0.7348
+		BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,fatigado }
+	R17 (regla activada)
+		Caso 1: fatigado y cierraOj, FC=0.4
+		Caso 3: faltaConf, FC=0.2
+	R={ R5 }
+	Eliminar R5 -> CC={ }
+	NuevasMetas={ cierraOj,nervioso }
+		Meta=nervioso
+		NuevasMetas={ cierraOj }
+		Verificar( nervioso, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,fatigado } )
+		CC={ }
+		BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,fatigado,nervioso }
+		Meta=cierraOj
+		NuevasMetas={ }
+		Verificar( cierraOj, BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,fatigado,nervioso } ) -> FC=0.4
+	R5 (regla activada)
+		Caso 1: cierraOj o nervioso, FC=0.4
+		Caso 3: faltaConf, FC=0.28
+	Caso 2: faltaConf, FC=0.424
+	BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,fatigado,nervioso,faltaConf }
+R15 (regla activada)
+	Caso 1: faltaConf y duda, FC=0.424
+	Caso 3: debMen, FC=0.3392
+Caso 2: debMen, FC=0.43832
+BH={ golpeLen,pasoEx,malRes,pocoGolp,bajaGuar,pocoJueg,cierraOj,buenJab,buenaRecu,pocgolpesEfec,noAtaque,duda,noEscucha,fatigado,nervioso,faltaConf,debMen }
+
+Objetivo debMen, FC=0.43832
