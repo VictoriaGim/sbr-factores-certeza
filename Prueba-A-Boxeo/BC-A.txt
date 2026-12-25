@@ -1,0 +1,19 @@
+18
+R1: Si golpeLen o pasoEx Entonces fatigado, FC=0.7
+R2: Si malRes y pocoGolp Entonces fatigado, FC=0.8
+R3: Si bajaGuar y fatigado Entonces malTec, FC=0.9
+R4: Si pocoJueg Entonces pocaMov, FC=0.8
+R5: Si cierraOj o nervioso Entonces faltaConf, FC=0.7
+R6: Si buenJab Entonces buenaDis, FC=0.8
+R7: Si malTec Entonces debDef, FC=0.8
+R8: Si pocaMov Entonces debDef, FC=0.5
+R9: Si buenaDis Entonces debDef, FC=-0.4
+R10: Si fatigado Entonces debRes, FC=0.9
+R11: Si buenaRecu Entonces debRes, FC=-0.6
+R12: Si pocgolpesEfec o noAtaque Entonces debAtaq, FC=0.6
+R13: Si malTec Entonces debAtaq, FC=0.6
+R14: Si buenaDis Entonces debAtaq, FC=-0.5
+R15: Si faltaConf y duda Entonces debMen, FC=0.8
+R16: Si noEscucha Entonces debMen, FC=0.5
+R17: Si fatigado y cierraOj Entonces faltaConf, FC=0.5
+R18: Si faltaConf Entonces debAtaq, FC=0.4
